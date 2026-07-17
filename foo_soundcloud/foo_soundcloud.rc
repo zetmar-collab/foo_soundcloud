@@ -1,0 +1,57 @@
+#pragma code_page(65001)
+#include <windows.h>
+#include "resource.h"
+
+IDD_SEARCH DIALOGEX 0, 0, 420, 260
+STYLE DS_SETFONT | WS_CAPTION | WS_SYSMENU | WS_POPUP
+CAPTION "SoundCloud — track search"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Search:", -1, 8, 10, 30, 10
+    EDITTEXT        IDC_QUERY, 42, 8, 300, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Search", IDC_BTN_SEARCH, 350, 7, 62, 15
+    CONTROL         "", IDC_LIST, "SysListView32",
+                    LVS_REPORT | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 28, 404, 200
+    PUSHBUTTON      "Add to playlist", IDC_BTN_ADD, 8, 236, 90, 15
+    PUSHBUTTON      "Play", IDC_BTN_PLAY, 104, 236, 62, 15
+    LTEXT           "", IDC_STATUS, 176, 239, 236, 10
+END
+
+IDD_URL DIALOGEX 0, 0, 320, 66
+STYLE DS_SETFONT | DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_POPUP
+CAPTION "SoundCloud — open URL"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Track, playlist or album URL (soundcloud.com):", -1, 8, 8, 300, 10
+    EDITTEXT        IDC_URL, 8, 22, 304, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Add", IDOK, 196, 44, 55, 15
+    PUSHBUTTON      "Cancel", IDCANCEL, 257, 44, 55, 15
+END
+
+IDD_PLAYLISTS DIALOGEX 0, 0, 340, 230
+STYLE DS_SETFONT | DS_MODALFRAME | WS_CAPTION | WS_SYSMENU | WS_POPUP
+CAPTION "SoundCloud — my playlists and albums"
+FONT 9, "Segoe UI"
+BEGIN
+    CONTROL         "", IDC_PLLIST, "SysListView32",
+                    LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP, 8, 8, 324, 192
+    DEFPUSHBUTTON   "Load", IDC_BTN_LOAD, 216, 206, 55, 15
+    PUSHBUTTON      "Close", IDCANCEL, 277, 206, 55, 15
+END
+
+IDD_PREFS DIALOGEX 0, 0, 360, 180
+STYLE DS_SETFONT | WS_CHILD
+FONT 9, "Segoe UI"
+BEGIN
+    GROUPBOX        "SoundCloud access", -1, 6, 4, 348, 116
+    LTEXT           "client_id (optional — normally obtained automatically):", -1, 14, 17, 250, 10
+    EDITTEXT        IDC_CLIENTID, 14, 28, 260, 13, ES_AUTOHSCROLL
+    PUSHBUTTON      "Clear cached", IDC_BTN_RESET_CID, 280, 27, 68, 15
+    LTEXT           "OAuth token (optional — grants access to private account data):", -1, 14, 47, 300, 10
+    EDITTEXT        IDC_TOKEN, 14, 58, 334, 13, ES_AUTOHSCROLL | ES_PASSWORD
+    LTEXT           "Your profile URL (e.g. https://soundcloud.com/your-name):", -1, 14, 76, 300, 10
+    EDITTEXT        IDC_PROFILE, 14, 87, 334, 13, ES_AUTOHSCROLL
+    LTEXT           "client_id is scraped automatically from soundcloud.com and refreshed when it expires.", -1, 8, 126, 344, 10
+    LTEXT           "The OAuth token can be copied from your browser (oauth_token cookie after signing in to soundcloud.com).", -1, 8, 138, 344, 10
+    LTEXT           "For a public profile the profile URL alone is enough — no token needed.", -1, 8, 150, 344, 10
+END

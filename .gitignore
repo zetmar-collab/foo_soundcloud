@@ -1,0 +1,10 @@
+# foobar2000 SDK - download from https://www.foobar2000.org/SDK
+SDK/
+
+# Build output
+foo_soundcloud/x64/
+*.fb2k-component
+
+# Visual Studio
+.vs/
+*.user
