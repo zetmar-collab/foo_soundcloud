@@ -75,3 +75,7 @@ Output: `foo_soundcloud\x64\Release\foo_soundcloud.dll`. The
 
 Third-party: [nlohmann/json](https://github.com/nlohmann/json) (MIT), single
 header vendored as `foo_soundcloud/json.hpp`.
+
+## License
+
+[MIT](LICENSE)
